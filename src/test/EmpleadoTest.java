@@ -32,6 +32,8 @@ class EmpleadoTest {
 	void tearDown() throws Exception {
 	}
 
+	
+	///TEST PARA  el calculo de la nomina bruta
     @Test
     void testVendedor_Ventas999_SinPrima() {
         float valorEsperado = 2000; // salario base vendedor
@@ -101,5 +103,34 @@ class EmpleadoTest {
         float valorReal = empleado.calculoNominaBruta(TipoEmpleado.Encargado, 1500, 1);
         assertEquals(valorEsperado, valorReal, 0.01);
     }
+    
+    ///TEST PARA  el calculo de la nomina neta
+	@Test
+	void testNominaNeta_BrutaMenor2100() {
+		float esperado = 2099f;
+		float real = empleado.calculoNominaNeta(2099f);
+		assertEquals(esperado, real, 0.01f);
+	}
+	
+	@Test
+	void testNominaNeta_BrutaIgual2100() {
+		float esperado = 2100f * (1 - 0.15f); // 1785
+		float real = empleado.calculoNominaNeta(2100f);
+		assertEquals(esperado, real, 0.01f);
+	}
+	
+	@Test
+	void testNominaNeta_BrutaIgual2499() {
+		float esperado = 2499f * (1 - 0.15f); // 2124.15
+		float real = empleado.calculoNominaNeta(2499f);
+		assertEquals(esperado, real, 0.01f);
+	}
+	
+	@Test
+	void testNominaNeta_BrutaIgual2500() {
+		float esperado = 2500f * (1 - 0.18f); // 2050
+		float real = empleado.calculoNominaNeta(2500f);
+		assertEquals(esperado, real, 0.01f);
+	}
 
 }
