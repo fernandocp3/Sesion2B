@@ -28,5 +28,22 @@ public class Empleado {
 		
 		return salarioBase + primas + extras;
 	}
+	
+	public float calculoNominaNeta(TipoEmpleado tipo, float ventasMes, float horasExtra) {
+	    float nominaBruta = calculoNominaBruta(tipo, ventasMes, horasExtra);
+	    float retencion = 0;
+
+	    // Determinar retención según tramos
+	    if (nominaBruta < 1000) {
+	        retencion = 0;
+	    } else if (nominaBruta >= 1000 && nominaBruta <= 1500) {
+	        retencion = 0.16f;
+	    } else {
+	        retencion = 0.18f;
+	    }
+
+	    float nominaNeta = nominaBruta - (nominaBruta * retencion);
+	    return nominaNeta;
+	}
 
 }
